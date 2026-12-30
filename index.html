@@ -242,6 +242,13 @@
       .enter { opacity: 1; }
     }
   </style>
+<style>
+  input, textarea, select { font-size: 16px !important; }
+  button, input, textarea, select { touch-action: manipulation; }
+  .fuel-card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  #logModal { background: #09090b; padding-top: calc(env(safe-area-inset-top) + 12px); }
+  #loggerCard { animation: none !important; opacity: 1 !important; transform: none !important; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-accent/25 selection:text-accent">
 
@@ -609,7 +616,7 @@
     </svg>
     Log Food
   </button>
-  <div id="logModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-3 overflow-y-auto">
+  <div id="logModal" class="fixed inset-0 z-50 hidden items-start justify-center p-3 overflow-y-auto">
     <div class="w-full max-w-xl max-h-full overflow-y-auto">
       <button id="closeLogModalBtn" type="button" class="block ml-auto mb-2 px-4 py-2 rounded-full bg-card border border-border text-xs">Close</button>
       <section id="loggerCard" class="fuel-card rounded-3xl p-4 sm:p-5 enter delay-1">
@@ -630,11 +637,11 @@
         </div>
 
         <!-- Input Bar + Glowing Log Button -->
-        <div class="flex flex-col sm:flex-row gap-2.5">
+        <div class="flex flex-col gap-2.5">
           <div class="relative flex-1">
-            <input id="foodInput" type="text" autocomplete="off"
-              placeholder="e.g. breakfast: 2 eggs, 4 bread slices, half avocado. lunch: paneer bhurji, 2 roti. snack: banana"
-              class="w-full h-12 sm:h-13 rounded-2xl bg-surface border border-border focus:border-accent/65 focus:ring-2 focus:ring-accent/15 outline-none pl-4 pr-4 text-sm text-textPrimary placeholder:text-textSecondary/55 transition-all" />
+            <textarea id="foodInput" rows="3" enterkeyhint="done" autocomplete="off"
+              placeholder="e.g. 2 eggs, 40g granola, 1 banana"
+              class="w-full py-3 rounded-2xl bg-surface border border-border focus:border-accent/65 focus:ring-2 focus:ring-accent/15 outline-none pl-4 pr-4 text-base text-textPrimary placeholder:text-textSecondary/55 resize-none"></textarea>
           </div>
           <button id="logMealBtn" type="button"
             class="btn-lime h-12 sm:h-13 px-6 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer">
@@ -742,7 +749,8 @@
     };
 
     // [names, label, grams per piece, per 100 g: kcal, protein, carbs, fat, sodium, fibre, from IFCT 2017?]
-    const FOOD_DB = [[["besan","gram flour"],"Besan (chana dal values)",30,329,21.55,46.72,5.31,20.83,15.15,1],
+    const FOOD_DB = [[["granola","muesli granola"],"My chocolate granola",40,436,11.9,66.6,14.7,386,5.4,0],
+[["besan","gram flour"],"Besan (chana dal values)",30,329,21.55,46.72,5.31,20.83,15.15,1],
 [["rajma chawal","rajma rice"],"Rajma chawal (est.)",300,125,4.4,22,1.9,141,2.8,0],
 [["creatine"],"ON creatine, orange",4.5,0,0,0,0,0,0,0],
 [["watermelon","tarbuj"],"Watermelon",200,20,0.6,3.86,0.16,1.89,0.7,1],
@@ -793,7 +801,7 @@
 [["milk"],"Milk",200.0,73,3.26,4.94,4.48,25.46,0,1],
 [["paneer"],"Paneer",100.0,305,18.86,2.41,24.78,18.04,0,1],
 [["khoa","mawa"],"Khoa",30.0,316,16.34,16.53,20.62,48.1,0,1],
-[["egg","whole egg","boiled egg"],"Boiled Egg",50,148,13.43,0,10.54,121.0,0,1],
+[["egg","whole egg","boiled egg"],"Whole egg, boiled",50,148,13.43,0,10.54,121.0,0,1],
 [["egg white"],"Egg white",33,53,12.37,0,0.26,144.0,0,1],
 [["water"],"Water (est.)",250.0,0.0,0.0,0.0,0.0,0.0,0.0,0],
 [["black coffee","coffee"],"Black Coffee (est.)",240.0,1.0,0.1,0.0,0.0,2.0,0.0,0],
@@ -1439,19 +1447,8 @@
 
     // Live Detection Preview while typing
     const foodInput = document.getElementById('foodInput');
-    foodInput.addEventListener('input', () => {
-      const preview = document.getElementById('detectedPreview');
-      const val = foodInput.value.trim();
-      if (!val) {
-        preview.innerHTML = `<span class="text-[11px] text-textSecondary/80 px-2 py-0.5 rounded-full bg-surface border border-border">Auto-detecting by time or keywords</span>`;
-        return;
-      }
-      const sections = detectMealSections(val);
-      const unique = [...new Set(sections.map(s => s.type))];
-      preview.innerHTML = `<span class="text-[11px] text-accent px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/25 font-medium">Detected: ${unique.join(' • ')}</span>`;
-    });
-
     foodInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') e.preventDefault();
       if (e.key === 'Enter') document.getElementById('logMealBtn').click();
     });
 
@@ -1506,9 +1503,9 @@
       btn.addEventListener('click', () => switchView(btn.dataset.nav));
     });
 
-    const show = (id, open) => { const m = document.getElementById(id); m.classList.toggle('hidden', !open); m.classList.toggle('flex', open); };
+    const show = (id, open) => { const m = document.getElementById(id); m.classList.toggle('hidden', !open); m.classList.toggle('flex', open); if (id === 'logModal') document.body.style.overflow = open ? 'hidden' : ''; };
     const on = (id, fn) => document.getElementById(id).addEventListener('click', fn);
-    const openLog = () => { show('logModal', true); document.getElementById('foodInput').focus(); };
+    const openLog = () => { show('logModal', true); document.getElementById('foodInput').focus({ preventScroll: true }); };
     on('mobileAddBtn', openLog);
     on('desktopLogFab', openLog);
     on('closeLogModalBtn', () => show('logModal', false));
