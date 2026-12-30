@@ -687,21 +687,110 @@
       fibre:    { label: 'Fibre',    unit: 'g',    color: '#22D3EE', icon: 'leaf' },
     };
 
-    const FOOD_DB = [
-      { keys: ['egg white', 'egg whites'], name: 'Egg white', unit: 'white', calories: 17, protein: 3.6, carbs: 0.2, fat: 0.1, sodium: 55, fibre: 0 },
-      { keys: ['whole egg', 'whole eggs', 'egg', 'eggs'], name: 'Whole egg', unit: 'egg', calories: 72, protein: 6.3, carbs: 0.4, fat: 4.8, sodium: 71, fibre: 0 },
-      { keys: ['avocado'], name: 'Avocado (est.)', unit: 'fruit', calories: 240, protein: 3.0, carbs: 12.8, fat: 22.0, sodium: 10, fibre: 10.0 },
-      { keys: ['multigrain bread', 'bread slice', 'bread slices', 'bread', 'toast'], name: 'Multigrain bread (est.)', unit: 'slice', calories: 80, protein: 3.5, carbs: 14.0, fat: 1.2, sodium: 135, fibre: 2.5 },
-      { keys: ['cheese slice', 'cheese slices', 'cheese'], name: 'Cheese slice (est.)', unit: 'slice', calories: 62, protein: 3.8, carbs: 0.8, fat: 4.8, sodium: 215, fibre: 0 },
-      { keys: ['olive oil'], name: 'Olive oil', unit: 'tsp', calories: 40, protein: 0, carbs: 0, fat: 4.5, sodium: 0, fibre: 0 },
-      { keys: ['black coffee', 'coffee'], name: 'Black coffee', unit: 'cup', calories: 2, protein: 0.3, carbs: 0, fat: 0, sodium: 5, fibre: 0 },
-      { keys: ['paneer bhurji', 'paneer'], name: 'Paneer (est.)', unit: 'serving', calories: 265, protein: 18.3, carbs: 2.2, fat: 20.8, sodium: 240, fibre: 0.5 },
-      { keys: ['roti', 'chapati'], name: 'Whole wheat roti', unit: 'roti', calories: 105, protein: 3.2, carbs: 20.0, fat: 1.2, sodium: 90, fibre: 2.8 },
-      { keys: ['banana'], name: 'Banana', unit: 'medium', calories: 105, protein: 1.3, carbs: 27.0, fat: 0.4, sodium: 1, fibre: 3.1 },
-      { keys: ['oats'], name: 'Oats (dry)', unit: 'serving', calories: 150, protein: 5.0, carbs: 27.0, fat: 3.0, sodium: 0, fibre: 4.0 },
-      { keys: ['whey', 'protein shake', 'scoop'], name: 'Whey protein', unit: 'scoop', calories: 120, protein: 24.0, carbs: 3.0, fat: 1.5, sodium: 90, fibre: 0 },
-      { keys: ['onion', 'onions'], name: 'Onion', unit: 'small', calories: 22, protein: 0.6, carbs: 5.0, fat: 0.1, sodium: 2, fibre: 0.9 },
-    ];
+    // [names, label, grams per piece, per 100 g: kcal, protein, carbs, fat, sodium, fibre, from IFCT 2017?]
+    const FOOD_DB = [[["watermelon","tarbuj"],"Watermelon",200,20,0.6,3.86,0.16,1.89,0.7,1],
+[["raw rice","uncooked rice"],"Raw Rice",50.0,356,7.94,78.24,0.52,2.34,2.81,1],
+[["poha raw","rice flakes"],"Poha Raw",50.0,354,7.44,76.75,1.14,2.58,3.46,1],
+[["atta","wheat flour"],"Atta",30.0,320,10.57,64.17,1.53,2.04,11.36,1],
+[["suji","semolina","rava"],"Suji",50.0,334,11.38,68.43,0.74,2.31,9.72,1],
+[["ragi"],"Ragi",50.0,321,7.16,66.82,1.92,4.75,11.18,1],
+[["jowar"],"Jowar",50.0,334,9.97,67.68,1.73,5.42,10.22,1],
+[["bajra"],"Bajra",50.0,348,10.96,61.78,5.43,4.11,11.49,1],
+[["chana dal dry"],"Chana Dal Dry",30.0,329,21.55,46.72,5.31,20.83,15.15,1],
+[["chana","chickpea","kala chana"],"Chana",30.0,287,18.77,39.56,5.11,26.56,25.22,1],
+[["urad dal"],"Urad Dal",30.0,324,23.06,51.0,1.69,18.88,11.93,1],
+[["moong dal dry"],"Moong Dal Dry",30.0,326,23.88,52.59,1.35,10.14,9.37,1],
+[["moong","sprouts","green gram"],"Moong",30.0,294,22.53,46.13,1.14,12.48,17.04,1],
+[["toor dal dry","arhar dal dry"],"Toor Dal Dry",30.0,331,21.7,55.23,1.56,18.01,9.06,1],
+[["rajma raw"],"Rajma Raw",30.0,299,19.91,48.61,1.77,10.45,16.57,1],
+[["soybean"],"Soybean",30.0,377,37.8,10.16,19.42,2.83,22.63,1],
+[["spinach","palak"],"Spinach",100.0,24,2.14,2.05,0.64,42.55,2.38,1],
+[["capsicum"],"Capsicum",100.0,16,1.11,1.84,0.34,1.84,2.06,1],
+[["cauliflower","gobi"],"Cauliflower",100.0,23,2.15,2.03,0.44,30.72,3.71,1],
+[["cucumber","kheera"],"Cucumber",150.0,20,0.71,3.48,0.16,6.33,2.14,1],
+[["bhindi","okra","ladies finger"],"Bhindi",100.0,27,2.08,3.62,0.22,7.37,4.08,1],
+[["peas","matar"],"Peas",100.0,81,7.25,11.88,0.13,3.66,6.32,1],
+[["tomato"],"Tomato",80.0,19,0.76,3.2,0.25,11.86,1.58,1],
+[["beetroot"],"Beetroot",80.0,36,1.95,6.18,0.14,69.44,3.31,1],
+[["carrot","gajar"],"Carrot",60.0,33,0.95,5.55,0.47,52.33,4.18,1],
+[["potato","aloo"],"Potato",150.0,70,1.54,14.89,0.23,4.11,1.71,1],
+[["onion"],"Onion",80.0,48,1.5,9.56,0.24,5.5,2.45,1],
+[["apple"],"Apple",180.0,62,0.29,13.11,0.64,1.43,2.59,1],
+[["banana","kela"],"Banana",100.0,105,1.23,23.63,0.33,0.85,1.94,1],
+[["date","khajur"],"Date",8.0,320,2.45,74.91,0.35,3.27,8.95,1],
+[["grape"],"Grape",100.0,54,0.62,11.81,0.26,1.81,1.28,1],
+[["guava","amrud"],"Guava",100.0,32,1.44,5.13,0.32,2.87,8.59,1],
+[["mango"],"Mango",200.0,42,0.54,8.18,0.55,1.34,1.88,1],
+[["orange"],"Orange",130.0,37,0.7,7.92,0.13,1.47,1.29,1],
+[["papaya"],"Papaya",150.0,24,0.42,4.61,0.16,6.68,2.83,1],
+[["pineapple"],"Pineapple",150.0,43,0.52,9.42,0.16,1.43,3.46,1],
+[["pomegranate","anar"],"Pomegranate",150.0,55,1.33,11.58,0.15,2.13,2.83,1],
+[["raisin","kishmish"],"Raisin",15.0,297,2.76,68.79,0.35,10.16,4.56,1],
+[["almond","badam"],"Almond",1.2,609,18.41,3.04,58.49,1.5,13.06,1],
+[["cashew","kaju"],"Cashew",1.5,583,18.78,25.46,45.2,9.0,3.86,1],
+[["coconut"],"Coconut",30.0,409,3.84,6.3,41.38,8.12,10.42,1],
+[["peanut","groundnut","moongfali"],"Peanut",30.0,520,23.65,17.27,39.63,12.21,10.38,1],
+[["pista","pistachio"],"Pista",1.0,539,23.35,15.82,42.49,6.93,10.64,1],
+[["walnut","akhrot"],"Walnut",4.0,671,14.92,10.14,64.27,1.33,5.39,1],
+[["buffalo milk"],"Buffalo Milk",200.0,107,3.68,8.39,6.58,30.1,0,1],
+[["milk"],"Milk",200.0,73,3.26,4.94,4.48,25.46,0,1],
+[["paneer"],"Paneer",100.0,305,18.86,2.41,24.78,18.04,0,1],
+[["khoa","mawa"],"Khoa",30.0,316,16.34,16.53,20.62,48.1,0,1],
+[["egg","whole egg","boiled egg"],"Boiled Egg",50,148,13.43,0,10.54,121.0,0,1],
+[["egg white"],"Egg white",33,53,12.37,0,0.26,144.0,0,1],
+[["water"],"Water (est.)",250.0,0.0,0.0,0.0,0.0,0.0,0.0,0],
+[["black coffee","coffee"],"Black Coffee (est.)",240.0,1.0,0.1,0.0,0.0,2.0,0.0,0],
+[["chai","tea"],"Chai (est.)",150.0,45.0,1.2,6.0,1.5,15.0,0.0,0],
+[["coke","cold drink","soft drink"],"Coke (est.)",250.0,42.0,0.0,10.6,0.0,10.0,0.0,0],
+[["orange juice","juice"],"Orange Juice (est.)",250.0,45.0,0.7,10.0,0.2,4.0,0.2,0],
+[["buttermilk","chaas"],"Buttermilk (est.)",250.0,30.0,1.6,2.4,1.5,120.0,0.0,0],
+[["curd","dahi","yogurt"],"Curd (est.)",150.0,62.0,3.5,4.7,3.3,46.0,0.0,0],
+[["rice","cooked rice"],"Rice (est.)",150.0,130.0,2.7,28.0,0.3,2.0,0.6,0],
+[["dal","cooked dal"],"Dal (est.)",150.0,107.0,6.0,15.0,2.7,250.0,4.0,0],
+[["roti","chapati"],"Roti (est.)",40.0,262.0,8.0,46.0,5.0,225.0,6.0,0],
+[["paratha"],"Paratha (est.)",80.0,300.0,7.0,40.0,13.0,350.0,5.0,0],
+[["bread","multigrain bread","toast"],"Bread (est.)",30.0,265.0,11.5,46.0,4.0,450.0,8.0,0],
+[["cheese","cheese slice"],"Cheese (est.)",20.0,310.0,19.0,4.0,24.0,1400.0,0.0,0],
+[["oats"],"Oats (est.)",40.0,389.0,16.9,66.0,6.9,2.0,10.6,0],
+[["besan chilla","besan cheela","chilla","cheela"],"Besan Chilla (est.)",100.0,180.0,8.5,22.0,6.0,250.0,4.0,0],
+[["paneer bhurji"],"Paneer Bhurji (est.)",100.0,265.0,15.0,5.0,20.0,300.0,1.0,0],
+[["poha"],"Poha (est.)",200.0,130.0,2.6,23.0,3.2,250.0,1.5,0],
+[["upma"],"Upma (est.)",200.0,130.0,3.0,18.0,5.0,280.0,2.0,0],
+[["idli"],"Idli (est.)",40.0,135.0,4.0,28.0,0.5,300.0,1.5,0],
+[["dosa"],"Dosa (est.)",90.0,190.0,4.5,30.0,5.5,350.0,1.5,0],
+[["sambar"],"Sambar (est.)",150.0,65.0,3.0,9.0,2.0,300.0,2.5,0],
+[["rajma","rajma curry"],"Rajma (est.)",150.0,120.0,6.0,16.0,3.5,280.0,5.0,0],
+[["chole","chana masala"],"Chole (est.)",150.0,160.0,7.0,20.0,6.0,350.0,6.0,0],
+[["sabzi"],"Sabzi (est.)",150.0,100.0,2.0,9.0,6.0,300.0,3.0,0],
+[["samosa"],"Samosa (est.)",100.0,300.0,5.0,32.0,17.0,420.0,3.0,0],
+[["pakora","bhajiya"],"Pakora (est.)",30.0,315.0,8.0,30.0,18.0,450.0,4.0,0],
+[["biscuit"],"Biscuit (est.)",7.0,480.0,6.0,68.0,20.0,350.0,2.0,0],
+[["namkeen","bhujia"],"Namkeen (est.)",30.0,550.0,14.0,40.0,37.0,800.0,5.0,0],
+[["chips"],"Chips (est.)",30.0,540.0,7.0,53.0,34.0,500.0,4.0,0],
+[["maggi","noodles"],"Maggi (est.)",70.0,430.0,9.0,60.0,17.0,1100.0,3.0,0],
+[["peanut butter"],"Peanut Butter (est.)",15.0,600.0,25.0,20.0,50.0,400.0,6.0,0],
+[["whey","protein shake","scoop"],"Whey (est.)",30.0,400.0,80.0,10.0,5.0,300.0,0.0,0],
+[["soya chunks"],"Soya Chunks (est.)",30.0,345.0,52.0,33.0,0.5,10.0,13.0,0],
+[["avocado"],"Avocado (est.)",150.0,160.0,2.0,8.5,14.7,7.0,6.7,0],
+[["olive oil","oil"],"Olive Oil (est.)",5.0,900.0,0.0,0.0,100.0,0.0,0.0,0],
+[["ghee"],"Ghee (est.)",5.0,900.0,0.0,0.0,100.0,0.0,0.0,0],
+[["butter"],"Butter (est.)",10.0,720.0,0.8,0.1,81.0,650.0,0.0,0],
+[["sugar"],"Sugar (est.)",5.0,400.0,0.0,100.0,0.0,1.0,0.0,0],
+[["honey"],"Honey (est.)",10.0,304.0,0.3,82.0,0.0,4.0,0.2,0],
+[["jaggery","gur"],"Jaggery (est.)",10.0,383.0,0.4,98.0,0.1,30.0,0.0,0],
+[["salt"],"Salt (est.)",5.0,0.0,0.0,0.0,0.0,38000.0,0.0,0]].map(([keys, label, g, calories, protein, carbs, fat, sodium, fibre, book]) => {
+      const x = g / 100;
+      return { keys, g, name: `${label}${book ? ' [IFCT]' : ''}, 1 = ${g} g`, calories: calories * x, protein: protein * x, carbs: carbs * x, fat: fat * x, sodium: sodium * x, fibre: fibre * x };
+    });
+
+    // Longest whole-word match wins, so "watermelon" is not read as "water"
+    function findFood(text) {
+      let best = null, len = 0;
+      FOOD_DB.forEach(f => f.keys.forEach(k => {
+        if (k.length > len && new RegExp('\\b' + k + '(s|es)?\\b').test(text)) { best = f; len = k.length; }
+      }));
+      return best;
+    }
 
     const MEAL_KEYWORDS = [
       { type: 'Breakfast', words: ['breakfast', 'morning', 'bfast'] },
@@ -816,7 +905,10 @@
           if (num) qty = parseFloat(num[1]);
         }
 
-        const entry = FOOD_DB.find(f => f.keys.some(k => lower.includes(k)));
+        const entry = findFood(lower);
+        const UNIT = { kg: 1000, g: 1, gm: 1, gms: 1, grm: 1, grms: 1, gram: 1, grams: 1, ml: 1, l: 1000, litre: 1000, litres: 1000, tsp: 5, tbsp: 15, cup: 200, cups: 200, glass: 250, bowl: 150, bowls: 150, handful: 30 };
+        const amount = lower.match(/(?:(\d*\.?\d+)\s*|\b)(kg|gms|gm|grms|grm|grams|gram|g|ml|litres|litre|l|tsp|tbsp|cups|cup|glass|bowls|bowl|handful)\b/);
+        if (entry && amount) qty = +((amount[1] ? +amount[1] : qty) * UNIT[amount[2]] / entry.g).toFixed(3);
         if (entry) {
           items.push({
             id: 'it_' + Math.random().toString(36).slice(2, 8),
@@ -840,15 +932,6 @@
         }
       });
 
-      if (items.length === 0) {
-        items.push({
-          id: 'it_' + Math.random().toString(36).slice(2, 8),
-          name: `${content} (est.)`,
-          quantity: 1,
-          base: { calories: 250, protein: 12, carbs: 28, fat: 9, sodium: 280, fibre: 3 },
-          calories: 250, protein: 12, carbs: 28, fat: 9, sodium: 280, fibre: 3,
-        });
-      }
       return items;
     }
 
@@ -1168,9 +1251,14 @@
     // 5. Global Interactive Handlers
     // =========================================================================
     function logText(raw) {
-      const sections = detectMealSections(raw);
+      let sections = detectMealSections(raw);
       if (!sections.length) return;
       const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+      const missing = sections.flatMap(sec => sec.content.split(/,| and |\+/i).map(p => p.trim()).filter(p => p && !parseItems(p).length));
+      if (missing.length) alert('Not in the food list, so not counted: ' + missing.join(', '));
+      sections = sections.filter(sec => parseItems(sec.content).length);
+      if (!sections.length) return;
 
       sections.forEach(sec => {
         const meal = {
