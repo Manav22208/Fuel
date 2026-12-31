@@ -171,6 +171,13 @@ button, input, textarea, select { touch-action: manipulation; }
 @media (max-width: 639px) { #logModal { align-items: flex-start !important; padding-top: calc(env(safe-area-inset-top) + 8px); } #logModal > div { max-height: 55dvh !important; } }
 </style>
 <style>*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}[class*="orb"],[class*="pulse"],[class*="glow"]{animation:none!important}</style>
+<style>
+.chip{display:inline-flex;align-items:stretch;border:1px solid #252830;border-radius:999px;overflow:hidden;background:#111318}
+.chip>button:first-child{border:0!important;border-radius:0!important;background:transparent!important;padding-top:9px;padding-bottom:9px}
+.chip-minus{border-left:1px solid #252830;padding:0 13px 0 11px;color:#9297A3;font-size:15px}
+.chip-minus:active{background:#252830;color:#F5F5F7}
+.chip-minus[hidden]{display:none}
+</style>
 </head>
 <body class="bg-bg text-textPrimary antialiased selection:bg-accent/25 selection:text-accent">
 
@@ -349,22 +356,22 @@ button, input, textarea, select { touch-action: manipulation; }
 
           <!-- Compact Quick-Add Chips -->
           <div class="flex flex-wrap items-center gap-2">
-            <button id="quickWaterBtn" type="button"
+            <div class="chip"><button id="quickWaterBtn" type="button"
               class="px-3 py-1.5 rounded-full bg-secondary hover:bg-fibre/15 border border-borderline hover:border-fibre/40 text-xs font-medium text-fibre transition-all cursor-pointer tabular-nums flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
               </svg>
               +1L Water (<span id="waterCount">0</span> / 3 L)
-            </button><button id="minusWaterBtn" type="button" aria-label="Remove one litre" class="px-3 py-1.5 rounded-full border border-borderline bg-card text-base font-bold" style="color:#22D3EE">−</button>
+            </button><button id="minusWaterBtn" type="button" aria-label="Remove one litre" class="chip-minus">−</button></div>
 
-            <button id="quickWheyBtn" type="button"
+            <div class="chip"><button id="quickWheyBtn" type="button"
               title="130 kcal · 25g P · 3g C · 1.5g F · 110mg Na · 0g Fibre"
               class="px-3 py-1.5 rounded-full bg-secondary hover:bg-protein/15 border border-borderline hover:border-protein/40 text-xs font-medium text-protein transition-all cursor-pointer flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
               </svg>
               +1 Scoop Whey
-            </button><button id="minusWheyBtn" type="button" aria-label="Remove one whey scoop" class="px-3 py-1.5 rounded-full border border-borderline bg-card text-base font-bold" style="color:#A78BFA">−</button>
+            </button><button id="minusWheyBtn" type="button" aria-label="Remove one whey scoop" class="chip-minus">−</button></div>
           </div>
         </div>
 
@@ -1904,11 +1911,18 @@ gmailBtn.onclick = () => { try { localStorage.setItem('fuel_url', gUrl.value.tri
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
 </script>
 <script>
+const paintMinus = () => {
+  minusWaterBtn.hidden = !(state.waterL > 0);
+  minusWheyBtn.hidden = !todayMeals().some(m => m.items.some(i => /whey|biozyme/i.test(i.name)));
+};
+const basePaint = renderAll; renderAll = () => { basePaint(); paintMinus(); }; paintMinus();
 minusWaterBtn.onclick = () => {
+  sfx.undoTap();
   if (state.waterL <= 0) return showToast('Water is already 0');
   state.waterL = Math.max(0, state.waterL - 1); saveState(); renderAll(); showToast('Removed 1 L water');
 };
 minusWheyBtn.onclick = () => {
+  sfx.undoTap();
   const isWhey = i => /whey|biozyme/i.test(i.name);
   const meal = todayMeals().find(m => m.items.some(isWhey));
   if (!meal) return showToast('No whey logged today');
