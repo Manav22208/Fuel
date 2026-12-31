@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#09090B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -379,7 +379,7 @@ button, input, textarea, select { touch-action: manipulation; }
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
               </svg>
               +1L Water (<span id="waterCount">0</span> / 3 L)
-            </button>
+            </button><button id="minusWaterBtn" type="button" aria-label="Remove one litre" class="px-3 py-1.5 rounded-full border border-borderline bg-card text-base font-bold" style="color:#22D3EE">−</button>
 
             <button id="quickWheyBtn" type="button"
               title="130 kcal · 25g P · 3g C · 1.5g F · 110mg Na · 0g Fibre"
@@ -388,7 +388,7 @@ button, input, textarea, select { touch-action: manipulation; }
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
               </svg>
               +1 Scoop Whey
-            </button>
+            </button><button id="minusWheyBtn" type="button" aria-label="Remove one whey scoop" class="px-3 py-1.5 rounded-full border border-borderline bg-card text-base font-bold" style="color:#A78BFA">−</button>
           </div>
         </div>
 
@@ -1926,5 +1926,23 @@ try { gUrl.value = localStorage.getItem('fuel_url') || ''; gKey.value = localSto
 gmailBtn.onclick = () => { try { localStorage.setItem('fuel_url', gUrl.value.trim()); localStorage.setItem('fuel_key', gKey.value); } catch (e) {} showToast('Saved. Syncing today'); syncGmail(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
 </script>
+<script>
+minusWaterBtn.onclick = () => {
+  if (state.waterL <= 0) return showToast('Water is already 0');
+  state.waterL = Math.max(0, state.waterL - 1); saveState(); renderAll(); showToast('Removed 1 L water');
+};
+minusWheyBtn.onclick = () => {
+  const isWhey = i => /whey|biozyme/i.test(i.name);
+  const meal = todayMeals().find(m => m.items.some(isWhey));
+  if (!meal) return showToast('No whey logged today');
+  const k = meal.items.findIndex(isWhey), item = meal.items[k];
+  if (item.qty > 1) item.qty -= 1; else meal.items.splice(k, 1);
+  if (!meal.items.length) state.meals = state.meals.filter(m => m !== meal);
+  saveState(); renderAll(); showToast('Removed 1 scoop whey');
+};
+// no pinch or double-tap zoom
+['gesturestart', 'gesturechange', 'dblclick'].forEach(e => document.addEventListener(e, ev => ev.preventDefault(), { passive: false }));
+</script>
+<style>html, body { touch-action: pan-x pan-y; }</style>
 </body>
 </html>
